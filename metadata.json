@@ -1,0 +1,6 @@
+{
+  "name": "Ankush Studio",
+  "description": "Student-led creative and digital services studio for photography, photo editing, video editing, image annotation, and web development, with the Buddy AI project assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

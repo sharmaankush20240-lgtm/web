@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kala Roast Café — Specialty Coffee & Bakery, Hauz Khas Village</title>
+    <meta name="description" content="Kala Roast Café in Hauz Khas Village, New Delhi. Small-batch coffee, bakery, pickup orders, and table reservations." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #faf6ef;
+        --surface: #ffffff;
+        --soft: #f2ece1;
+        --border: #e4dccd;
+        --ink: #1e1916;
+        --muted: #665d55;
+        --accent: #92400e;
+        --accent-dark: #78350f;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .brand { font-family: "Fraunces", Georgia, serif; }
+      .mono { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+      a { color: inherit; text-decoration: none; }
+      button, input, select, textarea { font: inherit; }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+      header {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(250, 246, 239, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 20px; }
+      .brand { font-size: 22px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+      .nav-links { display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: var(--muted); }
+      .nav-links a:hover { color: var(--ink); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 11px 20px; font-size: 14px; font-weight: 600; border-radius: 8px;
+        border: 0; cursor: pointer; transition: background 0.18s; white-space: nowrap;
+      }
+      .btn-dark { background: var(--ink); color: #fff; }
+      .btn-dark:hover { background: var(--accent-dark); }
+      .btn-amber { background: var(--accent); color: #fff; }
+      .btn-amber:hover { background: var(--accent-dark); }
+      .btn-outline { background: transparent; border: 1px solid #cfc4b0; color: var(--ink); }
+      .btn-outline:hover { background: var(--soft); }
+      .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+      .hero {
+        padding: 52px 0 60px;
+        display: grid; grid-template-columns: 1.05fr 1.15fr;
+        gap: 44px; align-items: center;
+      }
+      .kicker { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+      .hero h1 { font-size: clamp(38px, 5vw, 58px); line-height: 1.06; font-weight: 700; margin-bottom: 18px; }
+      .hero p { font-size: 16px; color: var(--muted); margin-bottom: 26px; max-width: 48ch; }
+      .hero-img-wrap { border-radius: 18px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 16/11; background: var(--soft); }
+      .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      .highlights {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      .hl-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+      .hl { padding: 22px 24px; border-right: 1px solid var(--border); }
+      .hl:last-child { border-right: 0; }
+      .hl strong { display: block; font-size: 15px; color: var(--ink); }
+      .hl span { font-size: 12px; color: var(--muted); }
+
+      section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+      .sec-kicker { font-size: 12px; color: var(--accent); font-weight: 500; margin-bottom: 8px; }
+      h2 { font-size: clamp(30px, 3.8vw, 42px); line-height: 1.1; font-weight: 700; margin-bottom: 10px; }
+      .sec-lead { font-size: 15px; color: var(--muted); max-width: 56ch; margin-bottom: 32px; }
+
+      /* Menu + Order Bag */
+      .menu-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 36px; align-items: start; }
+      .tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--soft); border-radius: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+      .tab {
+        padding: 8px 15px; font-size: 13px; font-weight: 500; border: 0; border-radius: 6px;
+        background: transparent; color: var(--muted); cursor: pointer;
+      }
+      .tab.active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+      .menu-list { border-top: 1px solid var(--border); }
+      .menu-item {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 18px 0; border-bottom: 1px solid var(--border);
+      }
+      .menu-item h3 { font-family: "DM Sans", sans-serif; font-size: 16px; font-weight: 600; color: var(--ink); }
+      .menu-item p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+      .menu-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+      .add-btn {
+        padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius: 6px;
+        border: 1px solid var(--border); background: #fff; color: var(--ink); cursor: pointer;
+      }
+      .add-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+      .bag {
+        position: sticky; top: 90px;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      }
+      .bag h3 { font-size: 22px; margin-bottom: 4px; }
+      .bag-sub { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+      .bag-items { min-height: 80px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; margin-bottom: 16px; }
+      .bag-empty { font-size: 13px; color: var(--muted); }
+      .bag-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; padding: 6px 0; }
+      .qty-btn {
+        width: 24px; height: 24px; border-radius: 4px; border: 1px solid var(--border);
+        background: var(--bg); color: var(--ink); cursor: pointer; font-weight: 600;
+      }
+      .bag-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+
+      /* Story */
+      .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+      .story-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+      .story-card p { font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+      /* Reservation + Contact */
+      .split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 44px; align-items: start; }
+      .contact-item { padding: 16px 0; border-bottom: 1px solid var(--border); }
+      .c-label { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+      .c-val { font-size: 16px; font-weight: 600; color: var(--ink); }
+      .form-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px; }
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+      label { display: block; font-size: 12px; font-weight: 500; color: #44403c; margin-bottom: 6px; }
+      input, select, textarea {
+        width: 100%; padding: 11px 13px; border-radius: 8px; border: 1px solid #d6cec0;
+        background: #faf8f4; color: var(--ink); font-size: 14px;
+      }
+      input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+      .field { margin-bottom: 14px; }
+      .confirm-box {
+        display: none; margin-top: 16px; padding: 16px; border-radius: 10px;
+        background: #ecfdf5; border: 1px solid #a7f3d0; font-size: 13px; color: #065f46;
+      }
+      .confirm-box strong { display: block; color: #064e3b; font-size: 15px; margin-bottom: 4px; }
+
+      footer { padding: 32px 0; font-size: 13px; color: var(--muted); }
+      .foot-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+      @media (max-width: 900px) {
+        .hero, .menu-layout, .story-grid, .split { grid-template-columns: 1fr; }
+        .hl-grid { grid-template-columns: repeat(2, 1fr); }
+        .hl:nth-child(2) { border-right: 0; }
+        .hl:nth-child(1), .hl:nth-child(2) { border-bottom: 1px solid var(--border); }
+        .nav-links { display: none; }
+        .bag { position: static; }
+      }
+      @media (max-width: 560px) {
+        .hl-grid, .form-row { grid-template-columns: 1fr; }
+        .hl { border-right: 0; border-bottom: 1px solid var(--border); }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a href="#top" class="brand">Kala Roast Café</a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="#menu">Menu &amp; Order</a>
+          <a href="#story">Our Story</a>
+          <a href="#reserve">Reserve Table</a>
+          <a href="#visit">Visit Us</a>
+        </nav>
+        <a href="#reserve" class="btn btn-dark btn-sm">Reserve a Table</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap hero">
+        <div>
+          <p class="kicker">Small-Batch Coffee &amp; Bakery · Hauz Khas Village</p>
+          <h1>Slow mornings, fresh bakes, honest coffee.</h1>
+          <p>
+            Roasted weekly using single-origin Chikmagalur beans. Order ahead for pickup,
+            or reserve a sunlit corner table for work and conversations.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="#menu" class="btn btn-amber">Order Pickup</a>
+            <a href="#reserve" class="btn btn-outline">Book a Table</a>
+          </div>
+        </div>
+        <div class="hero-img-wrap">
+          <img src="/src/assets/images/demo_cafe_web_1798597986233.jpg" alt="Kala Roast Café interior counter" />
+        </div>
+      </div>
+
+      <div class="highlights">
+        <div class="wrap hl-grid" style="padding:0;">
+          <div class="hl"><strong>Single-Origin Beans</strong><span>Chikmagalur &amp; Coorg micro-lots</span></div>
+          <div class="hl"><strong>Fresh Bakery at 8 AM</strong><span>Laminated croissants &amp; sourdough</span></div>
+          <div class="hl"><strong>Work-Friendly Space</strong><span>Power outlets &amp; quiet Wi-Fi</span></div>
+          <div class="hl"><strong>Open 8 AM – 10 PM</strong><span>Seven days a week</span></div>
+        </div>
+      </div>
+
+      <!-- Menu & Working Pickup Bag -->
+      <section id="menu" style="background: var(--surface);">
+        <div class="wrap">
+          <p class="sec-kicker">Menu &amp; Quick Pickup</p>
+          <h2>Order your favorites ahead</h2>
+          <p class="sec-lead">Filter by category, add items to your pickup bag, and send the ready order straight to the café counter.</p>
+
+          <div class="menu-layout">
+            <div>
+              <div class="tabs">
+                <button type="button" class="tab active" data-cat="All">All</button>
+                <button type="button" class="tab" data-cat="Espresso">Espresso</button>
+                <button type="button" class="tab" data-cat="Cold Brew">Cold Brew</button>
+                <button type="button" class="tab" data-cat="Bakery">Bakery</button>
+              </div>
+              <div class="menu-list" id="menu-list"></div>
+            </div>
+
+            <aside class="bag">
+              <h3>Your Pickup Bag</h3>
+              <p class="bag-sub">Freshly made on confirmation · Pay at counter</p>
+              <div class="bag-items" id="bag-items">
+                <p class="bag-empty">Tap “+ Add” on any drink or bake to start your order.</p>
+              </div>
+              <div class="bag-total">
+                <span>Subtotal</span>
+                <span class="mono" id="bag-total">₹0</span>
+              </div>
+              <button type="button" class="btn btn-dark" style="width:100%;" id="order-btn">Send Pickup Order</button>
+              <div class="confirm-box" id="order-confirm"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Story & Owner -->
+      <section id="story">
+        <div class="wrap story-grid">
+          <div>
+            <p class="sec-kicker">About Kala Roast</p>
+            <h2>Built by a coffee lover for quiet Delhi afternoons</h2>
+            <p style="font-size:15px;color:var(--muted);margin-top:12px;">
+              Started by Meera Nair in 2023, Kala Roast keeps things simple: direct-trade
+              Indian coffee beans, calibrated espresso extraction, and real butter baked
+              fresh before doors open at 8 AM.
+            </p>
+          </div>
+          <div class="story-card">
+            <p class="sec-kicker" style="margin-bottom:4px;">Founder &amp; Head Roaster</p>
+            <h3 style="font-size:26px;">Meera Nair</h3>
+            <p>
+              "Most cafés feel rushed. We wanted a bright, warm room where students,
+              designers, and families can sit over a genuinely balanced flat white."
+            </p>
+            <p class="mono" style="margin-top:14px;color:var(--ink);font-size:13px;">Direct Desk: 9812xxx430</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reserve Table & Contact -->
+      <section id="reserve" style="background: var(--surface); border-bottom: 0;">
+        <div class="wrap split" id="visit">
+          <div>
+            <p class="sec-kicker">Visit or Contact Us</p>
+            <h2>Find us in Hauz Khas Village</h2>
+            <p style="font-size:15px;color:var(--muted);margin-bottom:24px;">
+              Reserve a table for study sessions, birthday coffees, or small team meetups.
+            </p>
+            <div class="contact-item">
+              <div class="c-label">Owner</div>
+              <div class="c-val">Meera Nair</div>
+            </div>
+            <div class="contact-item">
+              <div class="c-label">Phone / WhatsApp</div>
+              <div class="c-val mono">9812xxx430</div>
+            </div>
+            <div class="contact-item">
+              <div class="c-label">Address</div>
+              <div class="c-val">Shop 7, Ground Floor, Hauz Khas Village, New Delhi – 110016</div>
+            </div>
+            <div class="contact-item">
+              <div class="c-label">Hours</div>
+              <div class="c-val">Open Everyday · 8:00 AM to 10:00 PM</div>
+            </div>
+            <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=Hauz+Khas+Village+New+Delhi+110016">Google Maps</a>
+              <a class="btn btn-amber btn-sm" href="#reserve">WhatsApp Café (9812xxx430)</a>
+            </div>
+          </div>
+
+          <form class="form-box" id="reserve-form">
+            <h3 style="font-size:26px;margin-bottom:4px;">Reserve a Table</h3>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">Instant booking reference sent directly to our counter.</p>
+            <div class="form-row">
+              <div>
+                <label for="c-name">Your Name *</label>
+                <input id="c-name" type="text" placeholder="e.g. Nisha Kapoor" required />
+              </div>
+              <div>
+                <label for="c-phone">Mobile Number *</label>
+                <input id="c-phone" type="tel" placeholder="10-digit number" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="c-date">Date *</label>
+                <input id="c-date" type="date" required />
+              </div>
+              <div>
+                <label for="c-time">Time Slot</label>
+                <select id="c-time">
+                  <option>9:00 AM</option>
+                  <option>11:30 AM</option>
+                  <option>2:00 PM</option>
+                  <option>4:30 PM</option>
+                  <option>6:30 PM</option>
+                  <option>8:00 PM</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="c-guests">Guests</label>
+                <select id="c-guests">
+                  <option>1–2 Guests</option>
+                  <option>3–4 Guests</option>
+                  <option>5–6 Guests</option>
+                  <option>Group (7+)</option>
+                </select>
+              </div>
+              <div>
+                <label for="c-seat">Seating Preference</label>
+                <select id="c-seat">
+                  <option>Window Table</option>
+                  <option>Quiet Work Counter</option>
+                  <option>Sofa Corner</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-note">Special Request (optional)</label>
+              <textarea id="c-note" rows="2" placeholder="Laptop plug, birthday cake note, oat milk preference..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-dark" style="width:100%;">Confirm Table Reservation</button>
+            <div class="confirm-box" id="reserve-confirm"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-row">
+        <span>© 2026 Kala Roast Café · Meera Nair · Hauz Khas Village, New Delhi</span>
+        <a href="/" style="font-weight:600;color:var(--ink);">Built by Ankush Studio</a>
+      </div>
+    </footer>
+
+    <script>
+      const MENU = [
+        { id: 1, name: "House Flat White", cat: "Espresso", desc: "Double ristretto shot, silky micro-foam", price: 210 },
+        { id: 2, name: "Cinnamon Cortado", cat: "Espresso", desc: "Equal parts espresso & steamed milk", price: 190 },
+        { id: 3, name: "Single-Origin Pour Over", cat: "Espresso", desc: "Chikmagalur light roast, floral citrus notes", price: 240 },
+        { id: 4, name: "18-Hour Cold Brew", cat: "Cold Brew", desc: "Slow-steeped smooth coffee over clear ice", price: 220 },
+        { id: 5, name: "Orange Tonic Espresso", cat: "Cold Brew", desc: "Bright citrus peel over crisp tonic water", price: 260 },
+        { id: 6, name: "Iced Vanilla Oat Latte", cat: "Cold Brew", desc: "Creamy oat milk with house bean syrup", price: 270 },
+        { id: 7, name: "Butter Croissant", cat: "Bakery", desc: "Flaky laminated pastry baked at 8 AM", price: 160 },
+        { id: 8, name: "Avocado Sourdough Toast", cat: "Bakery", desc: "Toasted sourdough, chili oil, microgreens", price: 290 },
+        { id: 9, name: "Dark Choc Almond Loaf", cat: "Bakery", desc: "Warm slice finished with flaky sea salt", price: 180 },
+      ];
+
+      let activeCat = "All";
+      const bag = {};
+
+      function renderMenu() {
+        const list = document.getElementById("menu-list");
+        const items = activeCat === "All" ? MENU : MENU.filter(i => i.cat === activeCat);
+        list.innerHTML = items.map(i => `
+          <div class="menu-item">
+            <div>
+              <h3>${i.name}</h3>
+              <p>${i.desc}</p>
+            </div>
+            <div class="menu-right">
+              <span class="mono" style="font-weight:600;font-size:15px;">₹${i.price}</span>
+              <button type="button" class="add-btn" onclick="addItem(${i.id})">+ Add</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function addItem(id) {
+        bag[id] = (bag[id] || 0) + 1;
+        renderBag();
+      }
+
+      function changeQty(id, delta) {
+        bag[id] = (bag[id] || 0) + delta;
+        if (bag[id] <= 0) delete bag[id];
+        renderBag();
+      }
+
+      function renderBag() {
+        const wrap = document.getElementById("bag-items");
+        const ids = Object.keys(bag).map(Number);
+        if (ids.length === 0) {
+          wrap.innerHTML = '<p class="bag-empty">Tap “+ Add” on any drink or bake to start your order.</p>';
+          document.getElementById("bag-total").textContent = "₹0";
+          return;
+        }
+        let total = 0;
+        wrap.innerHTML = ids.map(id => {
+          const item = MENU.find(m => m.id === id);
+          const sub = item.price * bag[id];
+          total += sub;
+          return `
+            <div class="bag-row">
+              <span>${item.name}</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button type="button" class="qty-btn" onclick="changeQty(${id}, -1)">-</button>
+                <span class="mono">${bag[id]}</span>
+                <button type="button" class="qty-btn" onclick="changeQty(${id}, 1)">+</button>
+                <span class="mono" style="min-width:44px;text-align:right;font-weight:600;">₹${sub}</span>
+              </div>
+            </div>`;
+        }).join("");
+        document.getElementById("bag-total").textContent = "₹" + total;
+      }
+
+      document.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCat = btn.dataset.cat;
+          renderMenu();
+        });
+      });
+
+      document.getElementById("order-btn").addEventListener("click", () => {
+        const ids = Object.keys(bag).map(Number);
+        const box = document.getElementById("order-confirm");
+        if (ids.length === 0) {
+          box.innerHTML = "<strong>Your bag is empty</strong>Please add at least one coffee or bakery item first.";
+          box.style.display = "block";
+          return;
+        }
+        const summary = ids.map(id => {
+          const item = MENU.find(m => m.id === id);
+          return `${bag[id]}x ${item.name}`;
+        }).join(", ");
+        const total = document.getElementById("bag-total").textContent;
+        const ref = "KR-" + Math.floor(1000 + Math.random() * 9000);
+        const waText = encodeURIComponent(`Hi Meera, Pickup Order ${ref} at Kala Roast Café:\n${summary}\nTotal: ${total}`);
+        box.innerHTML = `<strong>Order Ready · Ref ${ref}</strong>${summary} (${total})<br/><span style="display:inline-block;margin-top:8px;color:#fff;background:#92400e;padding:7px 12px;border-radius:6px;font-weight:600;font-size:12px;">Demo Order Ready · Counter: 9812xxx430</span>`;
+        box.style.display = "block";
+      });
+
+      // Default date = today
+      document.getElementById("c-date").valueAsDate = new Date();
+
+      document.getElementById("reserve-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("c-name").value.trim();
+        const date = document.getElementById("c-date").value;
+        const time = document.getElementById("c-time").value;
+        const guests = document.getElementById("c-guests").value;
+        const seat = document.getElementById("c-seat").value;
+        const ref = "TBL-" + Math.floor(1000 + Math.random() * 9000);
+        const wa = encodeURIComponent(`Hi Meera, Table Reservation ${ref}:\nName: ${name}\nDate: ${date} at ${time}\nGuests: ${guests} (${seat})`);
+        const box = document.getElementById("reserve-confirm");
+        box.innerHTML = `<strong>Table Reserved · Ref ${ref}</strong>${guests} (${seat}) on ${date} at ${time}.<br/><span style="display:inline-block;margin-top:8px;color:#fff;background:#1e1916;padding:7px 12px;border-radius:6px;font-weight:600;font-size:12px;">Demo Slip Ready · Desk: 9812xxx430</span>`;
+        box.style.display = "block";
+      });
+
+      renderMenu();
+    </script>
+  </body>
+</html>

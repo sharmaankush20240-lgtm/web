@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IronHouse Gym — Strength & Conditioning Club, Dwarka</title>
+    <meta name="description" content="IronHouse Gym in Sector 18, Dwarka, New Delhi. Power racks, coaching, batch schedules, membership plans, and free trial booking." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #09090b;
+        --surface: #121216;
+        --surface-2: #18181d;
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent: #dc2626;
+        --accent-hover: #b91c1c;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .display { font-family: "Barlow Condensed", system-ui, sans-serif; letter-spacing: 0.01em; }
+      .mono { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+      a { color: inherit; text-decoration: none; }
+      button, input, select, textarea { font: inherit; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+      /* Header */
+      header {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(9, 9, 11, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+      .brand { font-family: "Barlow Condensed", sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 0.06em; color: #fff; white-space: nowrap; }
+      .brand span { color: var(--accent); }
+      .nav-links { display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: var(--muted); }
+      .nav-links a:hover { color: #fff; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 11px 22px; font-size: 14px; font-weight: 600; border-radius: 8px;
+        border: 0; cursor: pointer; transition: background 0.18s, transform 0.18s;
+        white-space: nowrap;
+      }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+      .btn-outline:hover { background: rgba(255,255,255,0.08); }
+      .btn-sm { padding: 9px 16px; font-size: 13px; }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        min-height: 560px;
+        display: flex; align-items: flex-end;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border);
+      }
+      .hero-bg {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: center;
+      }
+      .hero-scrim {
+        position: absolute; inset: 0;
+        background: linear-gradient(90deg, rgba(9,9,11,0.94) 0%, rgba(9,9,11,0.72) 52%, rgba(9,9,11,0.35) 100%),
+                    linear-gradient(0deg, rgba(9,9,11,0.92) 0%, transparent 45%);
+      }
+      .hero-content { position: relative; z-index: 2; padding: 72px 0 64px; max-width: 620px; }
+      .kicker { font-size: 13px; font-weight: 500; color: #f87171; margin-bottom: 12px; }
+      .hero h1 { font-size: clamp(44px, 6.2vw, 72px); line-height: 0.98; font-weight: 700; text-transform: uppercase; margin-bottom: 18px; }
+      .hero p { font-size: 16px; color: #d4d4d8; margin-bottom: 28px; max-width: 52ch; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+      /* Facts strip */
+      .facts {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .fact { padding: 22px 24px; border-right: 1px solid var(--border); }
+      .fact:last-child { border-right: 0; }
+      .fact strong { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 28px; font-weight: 700; color: #fff; line-height: 1.1; }
+      .fact span { font-size: 12px; color: var(--muted); }
+
+      /* Sections */
+      section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+      .sec-head { max-width: 620px; margin-bottom: 36px; }
+      .sec-kicker { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+      h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.04; font-weight: 700; text-transform: uppercase; }
+      .sec-lead { margin-top: 10px; font-size: 15px; color: var(--muted); }
+
+      /* Programs */
+      .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+      }
+      .card h3 { font-size: 24px; margin-bottom: 8px; color: #fff; text-transform: uppercase; }
+      .card p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+      .card .meta { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: #d4d4d8; }
+
+      /* Schedule */
+      .tabs { display: inline-flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 8px; margin-bottom: 24px; }
+      .tab {
+        padding: 8px 16px; font-size: 13px; font-weight: 500; border: 0; border-radius: 6px;
+        background: transparent; color: var(--muted); cursor: pointer;
+      }
+      .tab.active { background: var(--accent); color: #fff; }
+      .sched-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+      .sched-table th, .sched-table td { text-align: left; padding: 15px 20px; border-bottom: 1px solid var(--border); font-size: 14px; }
+      .sched-table th { font-size: 12px; color: var(--muted); font-weight: 500; background: var(--surface-2); }
+      .sched-table tr:last-child td { border-bottom: 0; }
+
+      /* Plans */
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .plan-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 28px;
+        display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+      }
+      .plan-card.popular { border-color: var(--accent); background: linear-gradient(180deg, rgba(220,38,38,0.12) 0%, var(--surface) 45%); }
+      .plan-tag { font-size: 12px; color: #f87171; font-weight: 600; margin-bottom: 4px; }
+      .plan-name { font-size: 26px; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; font-weight: 700; }
+      .plan-price { font-size: 40px; font-family: "Barlow Condensed", sans-serif; font-weight: 700; color: #fff; margin: 10px 0 4px; line-height: 1; }
+      .plan-per { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+      .plan-list { list-style: none; display: grid; gap: 9px; font-size: 14px; color: #d4d4d8; }
+      .plan-list li::before { content: "✓"; color: #f87171; margin-right: 10px; font-weight: 700; }
+
+      /* Coaches */
+      .coach-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+      .coach-role { font-size: 12px; color: #f87171; margin-bottom: 6px; }
+      .coach-card h3 { font-size: 24px; margin-bottom: 6px; }
+      .coach-card p { font-size: 14px; color: var(--muted); }
+
+      /* Booking Form + Contact */
+      .split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; }
+      .contact-item { padding: 18px 0; border-bottom: 1px solid var(--border); }
+      .contact-item:first-child { padding-top: 0; }
+      .c-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+      .c-val { font-size: 16px; font-weight: 600; color: #fff; }
+      .form-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 30px;
+      }
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+      label { display: block; font-size: 12px; font-weight: 500; color: #d4d4d8; margin-bottom: 6px; }
+      input, select, textarea {
+        width: 100%; padding: 11px 14px; border-radius: 8px;
+        border: 1px solid rgba(255,255,255,0.14);
+        background: #09090b; color: #fff; font-size: 14px;
+      }
+      input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+      .field { margin-bottom: 14px; }
+      .confirm-box {
+        display: none; margin-top: 18px; padding: 18px; border-radius: 10px;
+        background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
+        font-size: 14px; color: #d1fae5;
+      }
+      .confirm-box strong { color: #fff; display: block; margin-bottom: 4px; font-size: 15px; }
+      .error-msg { display: none; margin-bottom: 12px; font-size: 13px; color: #fca5a5; }
+
+      /* Testimonials */
+      .quote-text { font-size: 14px; color: #e4e4e7; line-height: 1.65; margin-bottom: 14px; }
+      .quote-author { font-size: 13px; font-weight: 600; color: #fff; }
+      .quote-meta { font-size: 12px; color: var(--muted); }
+
+      /* Footer */
+      footer { padding: 36px 0; font-size: 13px; color: var(--muted); background: #060607; }
+      .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+      .foot-links { display: flex; gap: 20px; }
+      .foot-links a:hover { color: #fff; }
+
+      @media (max-width: 900px) {
+        .grid-4, .facts { grid-template-columns: repeat(2, 1fr); }
+        .grid-3, .split { grid-template-columns: 1fr; }
+        .nav-links { display: none; }
+        .fact:nth-child(2) { border-right: 0; }
+        .fact:nth-child(1), .fact:nth-child(2) { border-bottom: 1px solid var(--border); }
+      }
+      @media (max-width: 560px) {
+        .grid-4, .form-row, .facts { grid-template-columns: 1fr; }
+        .fact { border-right: 0; border-bottom: 1px solid var(--border); }
+        .sched-table th:nth-child(4), .sched-table td:nth-child(4) { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a href="#top" class="brand">IRON<span>HOUSE</span> GYM</a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="#programs">Programs</a>
+          <a href="#schedule">Schedule</a>
+          <a href="#plans">Plans</a>
+          <a href="#coaches">Coaches</a>
+          <a href="#book">Contact</a>
+        </nav>
+        <a href="#book" class="btn btn-primary btn-sm">Book Free Trial</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero" style="padding: 0;">
+        <img class="hero-bg" src="/src/assets/images/demo_gym_web_1798597985138.jpg" alt="IronHouse Gym lifting floor in Dwarka" />
+        <div class="hero-scrim"></div>
+        <div class="wrap hero-content">
+          <p class="kicker">Sector 18, Dwarka, New Delhi · Est. 2021</p>
+          <h1>Build real strength without the crowd.</h1>
+          <p>
+            Six Olympic squat racks, calibrated plates, dumbbells up to 50 kg, turf lane,
+            and floor coaches dedicated to proper form and steady progress.
+          </p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-primary">Book a Free 1-Day Trial</a>
+            <a href="#plans" class="btn btn-outline">See Membership Plans</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Facts strip -->
+      <div class="facts">
+        <div class="fact"><strong>6 Racks</strong><span>Competition squat &amp; deadlift stations</span></div>
+        <div class="fact"><strong>5:30 AM – 10:30 PM</strong><span>Open all 7 days of the week</span></div>
+        <div class="fact"><strong>450+ Members</strong><span>Active lifters across Dwarka</span></div>
+        <div class="fact"><strong>4 Coaches</strong><span>Certified morning &amp; evening staff</span></div>
+      </div>
+
+      <!-- Programs -->
+      <section id="programs">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-kicker">Training Programs</p>
+            <h2>Focused training for every level</h2>
+            <p class="sec-lead">Whether you are stepping into a gym for the first time or chasing a new squat PR, our floor setup supports real work.</p>
+          </div>
+          <div class="grid-4">
+            <div class="card">
+              <h3>Strength Lab</h3>
+              <p>Structured barbell squats, bench press, deadlifts, and overhead pressing with progressive overload.</p>
+              <div class="meta">Beginner to Advanced · Daily</div>
+            </div>
+            <div class="card">
+              <h3>Fat Loss &amp; HIIT</h3>
+              <p>High-energy sled pushes, kettlebell conditioning, and interval circuits built to torch calories safely.</p>
+              <div class="meta">45-min Batches · Mon–Sat</div>
+            </div>
+            <div class="card">
+              <h3>Mobility &amp; Core</h3>
+              <p>Joint care, spine stability, hip opening, and recovery sessions that keep you lifting pain-free.</p>
+              <div class="meta">Evening Focus · Tue/Thu/Sat</div>
+            </div>
+            <div class="card">
+              <h3>1-on-1 Coaching</h3>
+              <p>Personal form coaching, weekly weight check-ins, and realistic Indian meal plans built around your schedule.</p>
+              <div class="meta">Custom Slots · By Appointment</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Schedule -->
+      <section id="schedule">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-kicker">Daily Timings</p>
+            <h2>Class &amp; coaching schedule</h2>
+          </div>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-shift="all">All Batches</button>
+            <button type="button" class="tab" data-shift="morning">Morning</button>
+            <button type="button" class="tab" data-shift="evening">Evening</button>
+          </div>
+          <table class="sched-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Batch / Session</th>
+                <th>Coach</th>
+                <th>Level</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-body">
+              <tr data-shift="morning"><td class="mono">06:00 AM</td><td>Strength Foundations</td><td>Ragveer Singh</td><td>All Levels</td></tr>
+              <tr data-shift="morning"><td class="mono">07:15 AM</td><td>Fat Loss Conditioning</td><td>Aman Chauhan</td><td>Beginner / Inter.</td></tr>
+              <tr data-shift="morning"><td class="mono">09:00 AM</td><td>Ladies Strength Batch</td><td>Priya Deshmukh</td><td>All Levels</td></tr>
+              <tr data-shift="evening"><td class="mono">05:30 PM</td><td>Barbell Powerlifting</td><td>Ragveer Singh</td><td>Intermediate</td></tr>
+              <tr data-shift="evening"><td class="mono">07:00 PM</td><td>HIIT &amp; Core Circuit</td><td>Aman Chauhan</td><td>All Levels</td></tr>
+              <tr data-shift="evening"><td class="mono">08:30 PM</td><td>Open Lifting &amp; Mobility</td><td>Vikram Yadav</td><td>All Levels</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Membership Plans -->
+      <section id="plans">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-kicker">Transparent Pricing</p>
+            <h2>Membership plans</h2>
+            <p class="sec-lead">No hidden registration fees. Pick a plan below to pre-fill your joining request directly.</p>
+          </div>
+          <div class="grid-3">
+            <div class="plan-card">
+              <div>
+                <div class="plan-name">Monthly</div>
+                <div class="plan-price mono">₹1,499</div>
+                <div class="plan-per">Billed monthly</div>
+                <ul class="plan-list">
+                  <li>Full weight floor &amp; squat racks</li>
+                  <li>Cardio deck &amp; turf lane</li>
+                  <li>Locker &amp; shower access</li>
+                  <li>Intro workout orientation</li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-outline" onclick="choosePlan('Monthly (₹1,499)')">Select Monthly</button>
+            </div>
+
+            <div class="plan-card popular">
+              <div>
+                <div class="plan-tag">Most Popular</div>
+                <div class="plan-name">Quarterly</div>
+                <div class="plan-price mono">₹3,999</div>
+                <div class="plan-per">Save ₹500 · 3 months access</div>
+                <ul class="plan-list">
+                  <li>Everything in Monthly</li>
+                  <li>2 coach form-check sessions</li>
+                  <li>Personalized 12-week workout split</li>
+                  <li>All evening HIIT &amp; mobility batches</li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="choosePlan('Quarterly (₹3,999)')">Select Quarterly</button>
+            </div>
+
+            <div class="plan-card">
+              <div>
+                <div class="plan-name">Yearly</div>
+                <div class="plan-price mono">₹11,999</div>
+                <div class="plan-per">Just ₹999/month · Best value</div>
+                <ul class="plan-list">
+                  <li>Everything in Quarterly</li>
+                  <li>Monthly body-comp &amp; strength check</li>
+                  <li>Basic nutrition &amp; protein guidance</li>
+                  <li>Freeze membership up to 30 days</li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-outline" onclick="choosePlan('Yearly (₹11,999)')">Select Yearly</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coaches & Testimonials -->
+      <section id="coaches">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-kicker">Team &amp; Reviews</p>
+            <h2>Coaches who actually watch your reps</h2>
+          </div>
+          <div class="grid-3" style="margin-bottom: 36px;">
+            <div class="coach-card">
+              <div class="coach-role">Founder &amp; Head Coach</div>
+              <h3>Ragveer Singh</h3>
+              <p>9 years coaching barbell strength, posture correction, and realistic fat-loss transformations in Dwarka.</p>
+            </div>
+            <div class="coach-card">
+              <div class="coach-role">Conditioning Coach</div>
+              <h3>Aman Chauhan</h3>
+              <p>Certified HIIT and athletic conditioning trainer focused on stamina, agility, and injury-safe progressions.</p>
+            </div>
+            <div class="coach-card">
+              <div class="coach-role">Women's Strength Lead</div>
+              <h3>Priya Deshmukh</h3>
+              <p>Leads morning women's strength batches focused on confidence with free weights and sustainable nutrition.</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <p class="quote-text">"Joined completely nervous about lifting. Ragveer fixed my squat form in week two and I actually look forward to 6 AM now."</p>
+              <div class="quote-author">Rohit Kulkarni</div>
+              <div class="quote-meta">Member · 14 months</div>
+            </div>
+            <div class="card">
+              <p class="quote-text">"Best rack-to-member ratio in Dwarka. Never have to wait 20 minutes for a bench during evening rush."</p>
+              <div class="quote-author">Sneha Tiwari</div>
+              <div class="quote-meta">Quarterly Plan Member</div>
+            </div>
+            <div class="card">
+              <p class="quote-text">"Clean showers, honest pricing, zero pushy supplement sales. Just a solid place to train hard."</p>
+              <div class="quote-author">Devansh Arora</div>
+              <div class="quote-meta">Yearly Plan Member</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking & Contact -->
+      <section id="book" style="border-bottom: 0;">
+        <div class="wrap split">
+          <div>
+            <p class="sec-kicker">Book a Trial or Reach Us</p>
+            <h2 style="margin-bottom: 12px;">Visit IronHouse Gym</h2>
+            <p style="font-size: 15px; color: var(--muted); margin-bottom: 28px;">
+              Walk in for a free tour or book your 1-day trial pass using the form. Ragveer's desk will confirm your batch right away.
+            </p>
+
+            <div class="contact-item">
+              <div class="c-label">Owner &amp; Head Coach</div>
+              <div class="c-val">Ragveer Singh</div>
+            </div>
+            <div class="contact-item">
+              <div class="c-label">Call / WhatsApp</div>
+              <div class="c-val mono">8756xxx985</div>
+            </div>
+            <div class="contact-item">
+              <div class="c-label">Address</div>
+              <div class="c-val">Plot 14, Block C, Sector 18, Dwarka, New Delhi – 110075</div>
+            </div>
+            <div class="contact-item">
+              <div class="c-label">Hours</div>
+              <div class="c-val">Monday – Sunday · 5:30 AM to 10:30 PM</div>
+            </div>
+            <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=Sector+18+Dwarka+New+Delhi+110075">Open Google Maps</a>
+              <a class="btn btn-primary btn-sm" href="#book">WhatsApp Desk (8756xxx985)</a>
+            </div>
+          </div>
+
+          <form class="form-box" id="gym-form">
+            <h3 style="font-size: 28px; text-transform: uppercase; margin-bottom: 6px;">Book Free Trial / Join</h3>
+            <p style="font-size: 13px; color: var(--muted); margin-bottom: 20px;">Fill your details and get an instant trial confirmation pass.</p>
+
+            <div class="form-row">
+              <div>
+                <label for="g-name">Full Name *</label>
+                <input id="g-name" type="text" placeholder="e.g. Arjun Mehta" required />
+              </div>
+              <div>
+                <label for="g-phone">Mobile Number *</label>
+                <input id="g-phone" type="tel" placeholder="10-digit number" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="g-plan">Plan / Interest</label>
+                <select id="g-plan">
+                  <option>Free 1-Day Trial Pass</option>
+                  <option>Monthly (₹1,499)</option>
+                  <option>Quarterly (₹3,999)</option>
+                  <option>Yearly (₹11,999)</option>
+                  <option>Personal Training</option>
+                </select>
+              </div>
+              <div>
+                <label for="g-batch">Preferred Batch</label>
+                <select id="g-batch">
+                  <option>Morning (6 AM – 10 AM)</option>
+                  <option>Afternoon (11 AM – 4 PM)</option>
+                  <option>Evening (5 PM – 10 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="g-goal">Fitness Goal (optional)</label>
+              <textarea id="g-goal" rows="2" placeholder="Muscle gain, fat loss, strength, general fitness..."></textarea>
+            </div>
+
+            <p class="error-msg" id="g-error"></p>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Trial / Membership Request</button>
+
+            <div class="confirm-box" id="g-confirm"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-row">
+        <span>© 2026 IronHouse Gym · Ragveer Singh · Sector 18, Dwarka</span>
+        <div class="foot-links">
+          <a href="#programs">Programs</a>
+          <a href="#plans">Plans</a>
+          <a href="#book">Contact</a>
+          <a href="/" style="color: #d4d4d8;">Built by Ankush Studio</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Schedule shift filter
+      document.querySelectorAll('.tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const shift = btn.dataset.shift;
+          document.querySelectorAll('#schedule-body tr').forEach(row => {
+            row.style.display = (shift === 'all' || row.dataset.shift === shift) ? '' : 'none';
+          });
+        });
+      });
+
+      // Pre-fill plan selector from pricing cards
+      function choosePlan(planName) {
+        const select = document.getElementById('g-plan');
+        select.value = planName;
+        document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('g-name').focus();
+      }
+
+      // Trial / Membership booking confirmation
+      document.getElementById('gym-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('g-name').value.trim();
+        const phone = document.getElementById('g-phone').value.trim();
+        const plan = document.getElementById('g-plan').value;
+        const batch = document.getElementById('g-batch').value;
+        const err = document.getElementById('g-error');
+        const box = document.getElementById('g-confirm');
+
+        if (name.length < 2 || phone.replace(/\D/g, '').length < 10) {
+          err.textContent = 'Please enter your name and a valid 10-digit mobile number.';
+          err.style.display = 'block';
+          return;
+        }
+        err.style.display = 'none';
+        const ref = 'IH-' + Math.floor(1000 + Math.random() * 9000);
+        const msg = encodeURIComponent(`Hi Ragveer, booking ref ${ref} for IronHouse Gym.\nName: ${name}\nPhone: ${phone}\nSelection: ${plan}\nBatch: ${batch}`);
+        box.innerHTML = `<strong>Request Confirmed · Ref ${ref}</strong>
+          Thanks ${name}! Show this reference at the Sector 18 front desk or send it directly to confirm your slot.<br/>
+          <span style="display:inline-block;margin-top:10px;color:#fff;background:#059669;padding:8px 14px;border-radius:6px;font-weight:600;font-size:13px;">Demo Pass Ready · Contact Desk: 8756xxx985</span>`;
+        box.style.display = 'block';
+      });
+    </script>
+  </body>
+</html>

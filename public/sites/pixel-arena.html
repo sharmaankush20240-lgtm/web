@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Arena Gaming Hub — Book PC & PS5 Seats, GTB Nagar</title>
+    <meta name="description" content="Pixel Arena Gaming Hub in Hudson Lane, GTB Nagar, New Delhi. Live PC & PS5 seat booking, hourly rates, tournaments, and arena snacks." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #080b12;
+        --surface: #0f1420;
+        --surface-2: #161d2e;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f4f4f5;
+        --muted: #9ca3af;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --free: #1f2937;
+        --booked: #3f1d24;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .brand { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+      .mono { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+      a { color: inherit; text-decoration: none; }
+      button, input, select { font: inherit; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+      header {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(8, 11, 18, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 20px; }
+      .brand { font-size: 20px; font-weight: 700; color: #fff; white-space: nowrap; }
+      .brand span { color: #60a5fa; }
+      .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 500; color: var(--muted); }
+      .nav-links a:hover { color: #fff; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 11px 22px; font-size: 14px; font-weight: 600; border-radius: 8px;
+        border: 0; cursor: pointer; transition: background 0.16s; white-space: nowrap;
+      }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.22); color: #fff; }
+      .btn-outline:hover { background: rgba(255,255,255,0.08); }
+      .btn-sm { padding: 8px 16px; font-size: 13px; }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        min-height: 540px;
+        display: flex; align-items: flex-end;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border);
+      }
+      .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .hero-scrim {
+        position: absolute; inset: 0;
+        background: linear-gradient(90deg, rgba(8,11,18,0.95) 0%, rgba(8,11,18,0.72) 52%, rgba(8,11,18,0.3) 100%),
+                    linear-gradient(0deg, rgba(8,11,18,0.92) 0%, transparent 45%);
+      }
+      .hero-content { position: relative; z-index: 2; padding: 68px 0 60px; max-width: 610px; }
+      .kicker { font-size: 13px; font-weight: 500; color: #60a5fa; margin-bottom: 12px; }
+      .hero h1 { font-size: clamp(38px, 5.4vw, 60px); line-height: 1.05; font-weight: 700; margin-bottom: 16px; }
+      .hero p { font-size: 16px; color: #d1d5db; margin-bottom: 26px; }
+
+      /* Specs strip */
+      .specs { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border-bottom: 1px solid var(--border); }
+      .spec { padding: 20px 24px; border-right: 1px solid var(--border); }
+      .spec:last-child { border-right: 0; }
+      .spec strong { display: block; font-family: "Bricolage Grotesque", sans-serif; font-size: 24px; color: #fff; }
+      .spec span { font-size: 12px; color: var(--muted); }
+
+      section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+      .sec-kicker { font-size: 12px; color: #60a5fa; font-weight: 500; margin-bottom: 8px; }
+      h2 { font-size: clamp(28px, 3.8vw, 40px); line-height: 1.1; font-weight: 700; margin-bottom: 10px; }
+      .sec-lead { font-size: 15px; color: var(--muted); max-width: 60ch; margin-bottom: 32px; }
+
+      /* Live Seat Booking Section */
+      .booking-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start; }
+      .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
+      .zone-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+      .zone-btn {
+        padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+        background: var(--surface-2); color: var(--text); text-align: left; cursor: pointer;
+      }
+      .zone-btn strong { display: block; font-size: 14px; }
+      .zone-btn span { font-size: 12px; color: #93c5fd; font-family: "IBM Plex Mono", monospace; }
+      .zone-btn.active { border-color: var(--accent); background: rgba(37, 99, 235, 0.16); }
+
+      .screen-bar {
+        text-align: center; font-size: 11px; letter-spacing: 0.12em; color: var(--muted);
+        padding: 6px; border-bottom: 2px solid rgba(96, 165, 250, 0.45); margin-bottom: 18px;
+        text-transform: uppercase;
+      }
+      .seat-map { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+      .seat {
+        padding: 14px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12);
+        background: var(--free); color: #e5e7eb; font-family: "IBM Plex Mono", monospace;
+        font-size: 12px; font-weight: 500; cursor: pointer; text-align: center; transition: 0.14s;
+      }
+      .seat:hover:not(.occupied) { border-color: #60a5fa; }
+      .seat.selected { background: var(--accent); border-color: #93c5fd; color: #fff; font-weight: 600; }
+      .seat.occupied { background: var(--booked); border-color: #7f1d1d; color: #fca5a5; cursor: not-allowed; opacity: 0.7; }
+      .legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; color: var(--muted); }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+      label { display: block; font-size: 12px; color: #d1d5db; margin-bottom: 5px; font-weight: 500; }
+      input, select {
+        width: 100%; padding: 10px 12px; border-radius: 8px;
+        border: 1px solid rgba(255,255,255,0.14); background: #080b12; color: #fff; font-size: 14px;
+      }
+      input:focus, select:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+      .summary-box {
+        background: var(--surface-2); border-radius: 10px; padding: 14px 16px;
+        margin: 14px 0 18px; font-size: 13px; display: grid; gap: 6px;
+      }
+      .sum-row { display: flex; justify-content: space-between; }
+      .sum-total { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 4px; font-size: 16px; font-weight: 700; color: #fff; }
+      .confirm-box {
+        display: none; margin-top: 14px; padding: 16px; border-radius: 10px;
+        background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
+        font-size: 13px; color: #d1fae5;
+      }
+      .confirm-box strong { display: block; color: #fff; font-size: 15px; margin-bottom: 4px; }
+
+      /* Tournaments & Snacks */
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+      .card h3 { font-size: 20px; margin-bottom: 6px; }
+      .card p { font-size: 14px; color: var(--muted); }
+      .card .tag { font-size: 12px; color: #60a5fa; font-weight: 500; margin-bottom: 6px; }
+      .snack-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+      .snack-row:last-child { border-bottom: 0; }
+
+      /* Contact */
+      .contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+      .c-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+      .c-val { font-size: 15px; font-weight: 600; color: #fff; }
+
+      footer { padding: 32px 0; font-size: 13px; color: var(--muted); background: #05070c; }
+      .foot-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+      @media (max-width: 920px) {
+        .booking-grid, .grid-3 { grid-template-columns: 1fr; }
+        .specs, .contact-grid { grid-template-columns: repeat(2, 1fr); }
+        .zone-tabs { grid-template-columns: 1fr; }
+        .nav-links { display: none; }
+      }
+      @media (max-width: 560px) {
+        .specs, .contact-grid, .form-row { grid-template-columns: 1fr; }
+        .seat-map { grid-template-columns: repeat(3, 1fr); }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a href="#top" class="brand">Pixel<span>Arena</span></a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="#book">Book a Seat</a>
+          <a href="#tournaments">Tournaments</a>
+          <a href="#snacks">Snacks</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a href="#book" class="btn btn-primary btn-sm">Reserve Rig</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" style="padding:0;">
+        <img src="/src/assets/images/demo_gaming_hub_1798598448159.jpg" alt="Pixel Arena gaming hub row of PC setups" />
+        <div class="hero-scrim"></div>
+        <div class="wrap hero-content">
+          <p class="kicker">Hudson Lane, GTB Nagar, New Delhi · Open Till 2:00 AM</p>
+          <h1>Zero lag. High refresh. Reserve your seat online.</h1>
+          <p>
+            24 high-FPS esports PCs, soundproof 5v5 squad booths, and PS5 4K couch lounges.
+            Pick your exact seat number below and lock it in seconds.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="#book" class="btn btn-primary">Book Your Seat Now</a>
+            <a href="#tournaments" class="btn btn-outline">Weekend Tournaments</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="specs">
+        <div class="spec"><strong>24 Gaming PCs</strong><span>RTX 4060 &amp; 4070 Ti rigs</span></div>
+        <div class="spec"><strong>240–360 Hz</strong><span>Tournament-grade monitors</span></div>
+        <div class="spec"><strong>1 Gbps Fiber</strong><span>Dual-ISP low ping backup</span></div>
+        <div class="spec"><strong>11 AM – 2 AM</strong><span>Open all 7 days</span></div>
+      </div>
+
+      <!-- Interactive Live Seat Booking -->
+      <section id="book">
+        <div class="wrap">
+          <p class="sec-kicker">Live Seat Booking</p>
+          <h2>Pick your zone, seat &amp; duration</h2>
+          <p class="sec-lead">Choose a gaming zone, tap one or more available seats, and get your instant booking pass with live price calculation.</p>
+
+          <div class="booking-grid">
+            <div class="panel">
+              <div class="zone-tabs">
+                <button type="button" class="zone-btn active" data-zone="pc" data-rate="80" data-label="Standard PC Zone">
+                  <strong>Standard PC</strong>
+                  <span>₹80 / hr · 240Hz</span>
+                </button>
+                <button type="button" class="zone-btn" data-zone="pro" data-rate="140" data-label="Pro Arena Booth">
+                  <strong>Pro Booth</strong>
+                  <span>₹140 / hr · 360Hz</span>
+                </button>
+                <button type="button" class="zone-btn" data-zone="ps5" data-rate="200" data-label="PS5 Couch Lounge">
+                  <strong>PS5 Lounge</strong>
+                  <span>₹200 / hr · 4K TV</span>
+                </button>
+              </div>
+
+              <div class="screen-bar">Front Display Wall / Arena Entrance</div>
+              <div class="seat-map" id="seat-map"></div>
+
+              <div class="legend">
+                <span><i style="background:#1f2937;border:1px solid rgba(255,255,255,0.2);"></i>Available</span>
+                <span><i style="background:#2563eb;"></i>Selected</span>
+                <span><i style="background:#3f1d24;border:1px solid #7f1d1d;"></i>Booked</span>
+              </div>
+            </div>
+
+            <form class="panel" id="seat-form">
+              <h3 style="font-size:22px;margin-bottom:14px;">Booking Details</h3>
+              <div class="form-row">
+                <div>
+                  <label for="p-date">Date *</label>
+                  <input id="p-date" type="date" required />
+                </div>
+                <div>
+                  <label for="p-time">Start Time</label>
+                  <select id="p-time">
+                    <option>12:00 PM</option>
+                    <option>2:00 PM</option>
+                    <option>4:00 PM</option>
+                    <option>6:00 PM</option>
+                    <option>8:00 PM</option>
+                    <option>10:00 PM</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div>
+                  <label for="p-hours">Duration</label>
+                  <select id="p-hours">
+                    <option value="1">1 Hour</option>
+                    <option value="2" selected>2 Hours</option>
+                    <option value="3">3 Hours</option>
+                    <option value="5">5 Hours (Night Pack)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="p-name">Gamer Name *</label>
+                  <input id="p-name" type="text" placeholder="e.g. Siddharth" required />
+                </div>
+              </div>
+
+              <div style="margin-bottom:12px;">
+                <label for="p-phone">Mobile Number *</label>
+                <input id="p-phone" type="tel" placeholder="10-digit mobile number" required />
+              </div>
+
+              <div class="summary-box">
+                <div class="sum-row"><span style="color:var(--muted);">Zone</span><span id="sum-zone">Standard PC Zone</span></div>
+                <div class="sum-row"><span style="color:var(--muted);">Selected Seats</span><span class="mono" id="sum-seats">None selected</span></div>
+                <div class="sum-row"><span style="color:var(--muted);">Rate</span><span class="mono" id="sum-rate">₹80/hr × 2 hrs</span></div>
+                <div class="sum-row sum-total"><span>Total Payable</span><span class="mono" id="sum-total">₹0</span></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Seat Booking</button>
+              <div class="confirm-box" id="seat-confirm"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tournaments -->
+      <section id="tournaments">
+        <div class="wrap">
+          <p class="sec-kicker">Weekly Events</p>
+          <h2>Weekend LAN tournaments</h2>
+          <div class="grid-3">
+            <div class="card">
+              <div class="tag">Every Saturday · 5:00 PM</div>
+              <h3>5v5 Valorant Cup</h3>
+              <p>Single-elimination bracket in our Pro Booth. Entry ₹500/team · Cash prize + free hours for winners.</p>
+            </div>
+            <div class="card">
+              <div class="tag">Every Sunday · 4:00 PM</div>
+              <h3>1v1 EA FC Knockout</h3>
+              <p>PS5 Lounge 4K screens. Entry ₹150/player · Fast-paced knockout rounds with refreshments included.</p>
+            </div>
+            <div class="card">
+              <div class="tag">Fri &amp; Sat · 10 PM – 3 AM</div>
+              <h3>Squad Night Pass</h3>
+              <p>Flat ₹299 per PC for 5 straight hours of ranked games, plus iced coffee discounts for squads of 5.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Snacks -->
+      <section id="snacks">
+        <div class="wrap" style="max-width:760px;">
+          <p class="sec-kicker">Arena Bar</p>
+          <h2>Snacks &amp; drinks at your desk</h2>
+          <div class="panel" style="margin-top:20px;">
+            <div class="snack-row"><span>Classic Cold Coffee</span><span class="mono">₹90</span></div>
+            <div class="snack-row"><span>Peri-Peri Fries</span><span class="mono">₹110</span></div>
+            <div class="snack-row"><span>Double Cheese Maggi</span><span class="mono">₹80</span></div>
+            <div class="snack-row"><span>Energy Drink Can</span><span class="mono">₹125</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" style="border-bottom:0;">
+        <div class="wrap">
+          <p class="sec-kicker">Contact &amp; Location</p>
+          <h2 style="margin-bottom:28px;">Find Pixel Arena</h2>
+          <div class="contact-grid">
+            <div>
+              <div class="c-label">Owner</div>
+              <div class="c-val">Karan Malhotra</div>
+            </div>
+            <div>
+              <div class="c-label">Phone / WhatsApp</div>
+              <div class="c-val mono">9871xxx642</div>
+            </div>
+            <div>
+              <div class="c-label">Address</div>
+              <div class="c-val">2nd Floor, Building 24, Hudson Lane, GTB Nagar, New Delhi – 110009</div>
+            </div>
+            <div>
+              <div class="c-label">Timings</div>
+              <div class="c-val">Daily · 11:00 AM to 2:00 AM</div>
+            </div>
+          </div>
+          <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=Hudson+Lane+GTB+Nagar+New+Delhi+110009">Open Google Maps</a>
+            <a class="btn btn-primary btn-sm" href="#book">WhatsApp Desk (9871xxx642)</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-row">
+        <span>© 2026 Pixel Arena Gaming Hub · Karan Malhotra · GTB Nagar, New Delhi</span>
+        <a href="/" style="color:#d4d4d8;font-weight:600;">Built by Ankush Studio</a>
+      </div>
+    </footer>
+
+    <script>
+      const ZONES = {
+        pc: { label: "Standard PC Zone", rate: 80, seats: ["PC-01","PC-02","PC-03","PC-04","PC-05","PC-06","PC-07","PC-08","PC-09","PC-10","PC-11","PC-12"], booked: ["PC-03","PC-07","PC-08"] },
+        pro: { label: "Pro Arena Booth", rate: 140, seats: ["PRO-1","PRO-2","PRO-3","PRO-4","PRO-5"], booked: ["PRO-2"] },
+        ps5: { label: "PS5 Couch Lounge", rate: 200, seats: ["PS5-A","PS5-B","PS5-C","PS5-D"], booked: ["PS5-B"] },
+      };
+
+      let currentZone = "pc";
+      let selectedSeats = [];
+
+      function renderSeats() {
+        const z = ZONES[currentZone];
+        const map = document.getElementById("seat-map");
+        map.innerHTML = z.seats.map(seat => {
+          const isBooked = z.booked.includes(seat);
+          const isSelected = selectedSeats.includes(seat);
+          return `<button type="button" class="seat ${isBooked ? 'occupied' : ''} ${isSelected ? 'selected' : ''}" ${isBooked ? 'disabled' : ''} onclick="toggleSeat('${seat}')">${seat}</button>`;
+        }).join("");
+        updateSummary();
+      }
+
+      function toggleSeat(seat) {
+        if (selectedSeats.includes(seat)) {
+          selectedSeats = selectedSeats.filter(s => s !== seat);
+        } else {
+          selectedSeats.push(seat);
+        }
+        renderSeats();
+      }
+
+      function updateSummary() {
+        const z = ZONES[currentZone];
+        const hrs = Number(document.getElementById("p-hours").value);
+        const total = selectedSeats.length * hrs * z.rate;
+        document.getElementById("sum-zone").textContent = z.label;
+        document.getElementById("sum-seats").textContent = selectedSeats.length ? selectedSeats.join(", ") : "None selected";
+        document.getElementById("sum-rate").textContent = `₹${z.rate}/hr × ${hrs} hr${hrs > 1 ? 's' : ''}`;
+        document.getElementById("sum-total").textContent = `₹${total}`;
+      }
+
+      document.querySelectorAll(".zone-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".zone-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentZone = btn.dataset.zone;
+          selectedSeats = [];
+          document.getElementById("seat-confirm").style.display = "none";
+          renderSeats();
+        });
+      });
+
+      document.getElementById("p-hours").addEventListener("change", updateSummary);
+      document.getElementById("p-date").valueAsDate = new Date();
+
+      document.getElementById("seat-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const box = document.getElementById("seat-confirm");
+        if (selectedSeats.length === 0) {
+          box.innerHTML = "<strong>Select at least one seat</strong>Tap any available seat on the map to continue.";
+          box.style.display = "block";
+          return;
+        }
+        const name = document.getElementById("p-name").value.trim();
+        const phone = document.getElementById("p-phone").value.trim();
+        const date = document.getElementById("p-date").value;
+        const time = document.getElementById("p-time").value;
+        const hrs = document.getElementById("p-hours").value;
+        const z = ZONES[currentZone];
+        const total = selectedSeats.length * Number(hrs) * z.rate;
+        const ref = "PA-" + Math.floor(1000 + Math.random() * 9000);
+        const wa = encodeURIComponent(`Hi Karan, Pixel Arena Booking ${ref}:\nName: ${name}\nPhone: ${phone}\nZone: ${z.label}\nSeats: ${selectedSeats.join(', ')}\nWhen: ${date} at ${time} (${hrs} hrs)\nTotal: ₹${total}`);
+        box.innerHTML = `<strong>Seat Locked · Pass ${ref}</strong>
+          ${selectedSeats.join(", ")} on ${date} at ${time} for ${hrs} hr(s) · Total ₹${total}.<br/>
+          <span style="display:inline-block;margin-top:8px;color:#fff;background:#2563eb;padding:7px 12px;border-radius:6px;font-weight:600;font-size:12px;">Demo Pass Ready · Desk: 9871xxx642</span>`;
+        box.style.display = "block";
+      });
+
+      renderSeats();
+    </script>
+  </body>
+</html>
